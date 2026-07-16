@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  ai-coach:
+    build: .
+    container_name: ai-coach-app
+    volumes:
+      - ./:/app                   # Mount entire project for development
+    environment:
+      - STRAVA_CLIENT_ID=${STRAVA_CLIENT_ID}
+      - STRAVA_CLIENT_SECRET=${STRAVA_CLIENT_SECRET}
+    ports:
+      - "8888:8888"              # Jupyter notebook
+#      - "5000:5000"              # Flask app (if you add web interface)
+    working_dir: /app
+    command: tail -f /dev/null   # Keep container running for development
+    
+  # Optional: Add Jupyter for ML experimentation
+  jupyter:
+    image: jupyter/datascience-notebook:latest
+    container_name: ai-coach-jupyter
+    ports:
+      - "8889:8888"
+    volumes:
+      - ./:/home/jovyan/work
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    command: start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''

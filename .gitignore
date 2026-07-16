@@ -1,0 +1,13 @@
+# Ignore environment variable files
+.env
+strava_token.json
+
+# Ignore directories for temporary and build files
+archive/
+
+# Python and VS Code specific ignores
+__pycache__/
+.venv/
+.vscode/
+*.egg-info/
+*.code-workspace

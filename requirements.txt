@@ -1,0 +1,9 @@
+# This is a requirements file for a Python project that uses various libraries.
+# The libraries included are:
+chromadb
+openai
+python-dotenv
+datetime
+requests
+pandas
+psycopg2-binary

@@ -1,0 +1,1 @@
+from .strava_sync import get_strava_activities as get_strava_activities
